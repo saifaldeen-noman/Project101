@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login — AutoExplorer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body class="login-body">
+
+  <div class="login-card">
+    <div class="login-logo">
+      <span class="logo-icon">&#9881;</span>
+      <span class="logo-text">Auto<strong>Explorer</strong></span>
+    </div>
+    <h1 class="login-title">Admin Login</h1>
+    <p class="login-subtitle">Sign in to manage your car listings.</p>
+
+    <form id="loginForm" onsubmit="handleLogin(event)" novalidate>
+
+      <div class="login-field">
+        <label for="lUser">Username</label>
+        <input type="text" id="lUser" autocomplete="username"
+               placeholder="Enter username" required />
+      </div>
+
+      <div class="login-field">
+        <label for="lPass">Password</label>
+        <div class="pass-wrap">
+          <input type="password" id="lPass" autocomplete="current-password"
+                 placeholder="Enter password" required />
+          <button type="button" class="toggle-pass" onclick="togglePassword()"
+                  title="Show / hide password">
+            <span id="eyeIcon">&#128065;</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="login-error" id="loginError"></p>
+
+      <button type="submit" class="btn-signin" id="signinBtn">Sign In</button>
+
+    </form>
+
+    <a href="index.html" class="back-link">&#8592; Back to site</a>
+  </div>
+
+  <script src="login.js"></script>
+</body>
+</html>

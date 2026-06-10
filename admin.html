@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — AutoExplorer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+  <!-- Auth Guard: redirect to login if no session -->
+  <script>
+    if (!localStorage.getItem("autoexplorer_session")) {
+      location.replace("login.html");
+    }
+  </script>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <a href="admin.html" class="logo">
+        <span class="logo-slash">/</span>AutoExplorer
+        <em class="admin-badge">Admin</em>
+      </a>
+      <nav style="display:flex;align-items:center;margin-left:auto;gap:0.25rem;">
+        <a href="index.html" class="nav-link">&#8592; Live Site</a>
+        <button class="btn-logout" onclick="adminLogout()">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Stats Bar -->
+  <section class="admin-stats">
+    <div class="stat-card"><span id="statTotal">0</span><label>Total Cars</label></div>
+    <div class="stat-card"><span id="statBrands">0</span><label>Brands</label></div>
+    <div class="stat-card"><span id="statCategories">0</span><label>Categories</label></div>
+    <div class="stat-card"><span id="statNewest">—</span><label>Newest Year</label></div>
+  </section>
+
+  <div class="admin-layout">
+
+    <!-- ── LEFT: Car Table ─────────────────────────────────────────── -->
+    <section class="admin-table-panel">
+      <div class="panel-header">
+        <h2>Car Listings</h2>
+        <div class="table-controls">
+          <input type="text" id="adminSearch" placeholder="Search brand, model, year…" oninput="filterTable()" />
+          <select id="adminFilterCat" onchange="filterTable()">
+            <option value="">All Categories</option>
+            <option>Sedan</option><option>SUV</option><option>Sports</option>
+            <option>Truck</option><option>Electric</option><option>Luxury</option>
+          </select>
+          <button class="btn-add" onclick="openForm()">+ Add Car</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="carTable">
+          <thead>
+            <tr>
+              <th>Brand</th>
+              <th>Model</th>
+              <th>Year</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="carTableBody"></tbody>
+        </table>
+        <p id="tableEmpty" class="table-empty" style="display:none">No cars match your search.</p>
+      </div>
+    </section>
+
+    <!-- ── RIGHT: Add / Edit Form + Change Credentials ───────────── -->
+    <div class="admin-side">
+
+      <!-- Car Form Panel -->
+      <aside class="admin-form-panel" id="formPanel">
+        <div class="form-panel-header">
+          <h2 id="formTitle">Add New Car</h2>
+          <button class="close-form-btn" onclick="closeForm()" title="Close">&#10005;</button>
+        </div>
+
+        <form id="carForm" onsubmit="submitForm(event)" novalidate>
+          <input type="hidden" id="fId" />
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Brand <span class="req">*</span></label>
+              <input type="text" id="fBrand" placeholder="e.g. Toyota" required />
+            </div>
+            <div class="form-group">
+              <label>Model <span class="req">*</span></label>
+              <input type="text" id="fModel" placeholder="e.g. Camry" required />
+            </div>
+            <div class="form-group">
+              <label>Year <span class="req">*</span></label>
+              <input type="number" id="fYear" placeholder="e.g. 2024" min="1900" max="2100" required />
+            </div>
+            <div class="form-group">
+              <label>Category <span class="req">*</span></label>
+              <select id="fCategory" required>
+                <option value="">Select…</option>
+                <option>Sedan</option><option>SUV</option><option>Sports</option>
+                <option>Truck</option><option>Electric</option><option>Luxury</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Price <span class="req">*</span></label>
+              <input type="text" id="fPrice" placeholder="e.g. $29,000" required />
+            </div>
+            <div class="form-group">
+              <label>Horsepower <span class="req">*</span></label>
+              <input type="text" id="fHorsepower" placeholder="e.g. 203 hp" required />
+            </div>
+            <div class="form-group full">
+              <label>Engine <span class="req">*</span></label>
+              <input type="text" id="fEngine" placeholder="e.g. 2.5L 4-Cylinder" required />
+            </div>
+            <div class="form-group full">
+              <label>Transmission <span class="req">*</span></label>
+              <input type="text" id="fTransmission" placeholder="e.g. 8-Speed Automatic" required />
+            </div>
+            <div class="form-group full">
+              <label>Fuel Economy / MPGe <span class="req">*</span></label>
+              <input type="text" id="fMpg" placeholder="e.g. 28 city / 39 hwy" required />
+            </div>
+            <div class="form-group full">
+              <label>Available Colors <small>(comma-separated)</small></label>
+              <input type="text" id="fColor" placeholder="e.g. Midnight Black, Silver, White" />
+            </div>
+            <div class="form-group full">
+              <label>Image</label>
+              <div class="img-tabs">
+                <button type="button" class="img-tab active" id="tabUrl"    onclick="switchImgTab('url')">&#127758; URL</button>
+                <button type="button" class="img-tab"        id="tabUpload" onclick="switchImgTab('upload')">&#128190; Upload</button>
+              </div>
+
+              <!-- URL panel -->
+              <div id="imgUrlPanel">
+                <input type="url" id="fImage" placeholder="https://…" />
+              </div>
+
+              <!-- Upload panel -->
+              <div id="imgUploadPanel" style="display:none">
+                <div class="upload-drop-zone" id="uploadDropZone"
+                     onclick="document.getElementById('fImageFile').click()">
+                  <span class="upload-icon">&#128247;</span>
+                  <span>Click to choose or drag &amp; drop an image</span>
+                  <input type="file" id="fImageFile" accept="image/*" style="display:none" />
+                </div>
+                <p class="upload-filename" id="uploadFilename"></p>
+              </div>
+
+              <!-- Shared preview -->
+              <div class="img-preview-wrap">
+                <img id="imgPreview" src="" alt="" style="display:none" />
+                <button type="button" class="clear-img-btn" id="clearImgBtn"
+                        onclick="clearImage()" style="display:none">&#10005; Remove image</button>
+              </div>
+            </div>
+            <div class="form-group full">
+              <label>Description <span class="req">*</span></label>
+              <textarea id="fDescription" rows="4" placeholder="Short description of this car…" required></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-cancel" onclick="closeForm()">Cancel</button>
+            <button type="submit" class="btn-save" id="saveBtn">Save Car</button>
+          </div>
+          <p class="form-error" id="formError"></p>
+        </form>
+      </aside>
+
+      <!-- Change Credentials Panel -->
+      <aside class="creds-panel">
+        <div class="creds-header" onclick="toggleCredsPanel()">
+          <h2>&#128274; Change Credentials</h2>
+          <span class="creds-chevron" id="credsChevron">&#8250;</span>
+        </div>
+        <div class="creds-body" id="credsBody" style="display:none">
+          <form id="credsForm" onsubmit="saveCredentials(event)" novalidate>
+            <div class="form-group" style="margin-bottom:.9rem">
+              <label>Current Password <span class="req">*</span></label>
+              <input type="password" id="cCurrentPass" placeholder="Your current password" required />
+            </div>
+            <div class="form-group" style="margin-bottom:.9rem">
+              <label>New Username <span class="req">*</span></label>
+              <input type="text" id="cNewUser" placeholder="New username" required />
+            </div>
+            <div class="form-group" style="margin-bottom:.9rem">
+              <label>New Password <span class="req">*</span></label>
+              <input type="password" id="cNewPass" placeholder="New password (min 6 chars)" required />
+            </div>
+            <div class="form-group" style="margin-bottom:1.1rem">
+              <label>Confirm New Password <span class="req">*</span></label>
+              <input type="password" id="cConfirmPass" placeholder="Repeat new password" required />
+            </div>
+            <p class="form-error" id="credsError"></p>
+            <button type="submit" class="btn-save" style="width:100%">Update Credentials</button>
+          </form>
+        </div>
+      </aside>
+
+    </div><!-- /.admin-side -->
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div class="modal-overlay" id="deleteOverlay">
+    <div class="confirm-modal">
+      <h3>Remove Car?</h3>
+      <p id="deleteMsg">Are you sure you want to remove this car?</p>
+      <div class="confirm-actions">
+        <button class="btn-cancel" onclick="closeDeleteModal()">Cancel</button>
+        <button class="btn-danger" id="confirmDeleteBtn">Remove</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ── Footer ──────────────────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="footer-cols" style="grid-template-columns:repeat(3,1fr)">
+
+      <div class="footer-col">
+        <h4>Admin Tools</h4>
+        <ul>
+          <li><a href="admin.html">Dashboard</a></li>
+          <li><a href="#" onclick="openForm();return false;">Add New Car</a></li>
+          <li><a href="#" onclick="toggleCredsPanel();return false;">Change Credentials</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="index.html">Live Site</a></li>
+          <li><a href="index.html#browse">Browse Cars</a></li>
+          <li><a href="index.html#about">Reviews</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Account</h4>
+        <ul>
+          <li><a href="#" onclick="toggleCredsPanel();return false;">Change Password</a></li>
+          <li><a href="#" onclick="adminLogout();return false;">Logout</a></li>
+        </ul>
+      </div>
+
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-logo-row">
+        <span class="footer-logo"><span class="logo-slash">/</span>AutoExplorer Admin</span>
+      </div>
+      <p>&copy; 2026 AutoExplorer &mdash; Admin Panel</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

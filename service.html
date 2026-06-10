@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Service Centers — AutoExplorer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="service.css" />
+</head>
+<body>
+
+  <!-- Top Banner -->
+  <div class="top-banner">
+    Transparent Pricing &mdash; No Hidden Fees &mdash; <strong>Book Your Service Appointment Today</strong>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="utility-nav">
+      <div class="utility-nav-inner">
+        <div class="utility-links">
+          <a href="index.html">Shop</a>
+          <a href="#">Sell My Car</a>
+          <a href="service.html" class="util-active">Service</a>
+          <a href="finance.html">Finance</a>
+          <a href="#">Parts</a>
+          <a href="#">Fleet</a>
+          <a href="#" onclick="findStoreMap();return false;">Find A Store</a>
+        </div>
+        <div class="utility-icons">
+          <button class="utility-icon-btn" title="Find A Store" onclick="findStoreMap()">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          </button>
+          <button class="utility-icon-btn" title="Chat">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </button>
+          <button class="utility-icon-btn" title="Saved">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <button class="utility-icon-btn" id="accountBtn" title="Login">
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-slash">/</span>AutoExplorer
+      </a>
+      <nav class="main-nav" id="mainNav">
+        <a class="nav-link" href="index.html">Browse</a>
+        <a class="nav-link nav-link-current" href="service.html">Service</a>
+        <a class="nav-link" href="index.html#about">About</a>
+        <a class="nav-link nav-admin" href="login.html">&#9881; Admin</a>
+      </nav>
+      <button class="mobile-menu-btn" onclick="document.getElementById('mainNav').classList.toggle('mobile-open')">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ── Service Hero ─────────────────────────────────────────────────── -->
+  <section class="svc-hero">
+    <div class="svc-hero-card">
+
+      <!-- Left: Search Panel -->
+      <div class="svc-search-panel">
+        <p class="svc-label">Service Centers</p>
+        <h1 class="svc-heading">Transparent Service.<br>Trusted Expertise.</h1>
+        <p class="svc-sub">Easy booking. Clear pricing. Expert care that keeps you moving.</p>
+
+        <div class="svc-field-group">
+          <label class="svc-field-label">Enter ZIP Code</label>
+          <div class="svc-zip-wrap">
+            <input type="text" id="zipInput" class="svc-input" placeholder="75248" maxlength="5"
+                   oninput="this.value=this.value.replace(/\D/g,'')"
+                   onkeydown="if(event.key==='Enter')searchStores()" />
+            <button class="zip-locate-btn" onclick="locateZip()" title="Use my location">
+              <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/>
+                <line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/>
+                <line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/>
+              </svg>
+            </button>
+          </div>
+          <p class="zip-status" id="zipStatus"></p>
+        </div>
+
+        <div class="svc-field-group">
+          <label class="svc-field-label">Vehicle Brand</label>
+          <select class="svc-select" id="brandSelect">
+            <option>All Brands</option>
+            <option>Audi</option><option>BMW</option><option>Cadillac</option>
+            <option>Chevrolet</option><option>Dodge</option><option>Ferrari</option>
+            <option>Ford</option><option>Honda</option><option>Hyundai</option>
+            <option>Jeep</option><option>Kia</option><option>Lamborghini</option>
+            <option>Land Rover</option><option>Lexus</option><option>Mazda</option>
+            <option>Mercedes-Benz</option><option>Nissan</option><option>Porsche</option>
+            <option>Subaru</option><option>Tesla</option><option>Toyota</option>
+            <option>Volkswagen</option><option>Volvo</option>
+          </select>
+        </div>
+
+        <button class="btn-svc-find" onclick="searchStores()">Find a Store</button>
+      </div>
+
+      <!-- Right: Store Results -->
+      <div class="svc-stores" id="svcStores">
+        <div class="svc-store-placeholder">
+          <div class="svc-placeholder-icon">
+            <svg viewBox="0 0 24 24" width="44" height="44" stroke="#94a3b8" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/>
+            </svg>
+          </div>
+          <p>Enter your ZIP code to find service centers near you.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── Service Tabs ─────────────────────────────────────────────────── -->
+  <div class="svc-tabs-bar">
+    <div class="svc-tabs">
+      <button class="svc-tab active" data-panel="specials">Specials</button>
+      <button class="svc-tab" data-panel="financing">Financing</button>
+      <button class="svc-tab" data-panel="parts">Parts</button>
+      <button class="svc-tab" data-panel="collision">Collision Centers</button>
+    </div>
+  </div>
+
+  <!-- ── Tab: Specials ────────────────────────────────────────────────── -->
+  <section class="svc-tab-panel" id="panel-specials">
+    <div class="svc-specials-inner">
+
+      <div class="svc-specials-intro">
+        <p class="svc-label">Service Specials</p>
+        <h2>Service you don't have<br>to think twice about.</h2>
+        <p>From routine maintenance to major repairs, get quality service at prices that don't get in the way.</p>
+        <div class="svc-field-group" style="margin-top:1.75rem">
+          <label class="svc-field-label">Selected Service Center</label>
+          <select class="svc-select" id="selectedCenter">
+            <option>AutoExplorer — Dallas</option>
+            <option>AutoExplorer — Plano</option>
+            <option>AutoExplorer — Fort Worth</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="specials-track-wrap">
+        <div class="specials-nav-top">
+          <button class="spec-arrow" onclick="scrollSpecials(-1)" aria-label="Previous">&#8592;</button>
+          <button class="spec-arrow" onclick="scrollSpecials(1)"  aria-label="Next">&#8594;</button>
+        </div>
+        <div class="specials-track" id="specialsTrack">
+
+          <div class="special-card">
+            <div class="special-card-img">
+              <img src="https://placehold.co/320x180/1a1a2e/e2e8f0?text=🔧+Tires" alt="Tire Special" />
+            </div>
+            <div class="special-card-body">
+              <p class="special-discount">$100 OFF</p>
+              <h3>4 Tires with Alignment Purchase</h3>
+              <p class="special-dealer">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+                AutoExplorer Dallas
+              </p>
+              <p class="special-desc">Benefits of new tires: Safety for you and your passengers, increased performance &amp; better gas mileage.</p>
+              <p class="special-expiry">Offer expires 08/30/2026</p>
+              <a href="#" class="btn-schedule">Schedule Service</a>
+            </div>
+          </div>
+
+          <div class="special-card">
+            <div class="special-card-img">
+              <img src="https://placehold.co/320x180/0d2233/e2e8f0?text=🛞+Brakes" alt="Brake Special" />
+            </div>
+            <div class="special-card-body">
+              <p class="special-discount">15% OFF</p>
+              <h3>Brake Service (Per Axle)</h3>
+              <p class="special-dealer">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+                AutoExplorer Plano
+              </p>
+              <p class="special-desc">Replace worn brake pads and/or rotors to help restore safe, reliable braking performance.</p>
+              <p class="special-expiry">Offer expires 08/30/2026</p>
+              <a href="#" class="btn-schedule">Schedule Service</a>
+            </div>
+          </div>
+
+          <div class="special-card">
+            <div class="special-card-img">
+              <img src="https://placehold.co/320x180/1a0a2e/e2e8f0?text=⚙️+Parts" alt="Parts Special" />
+            </div>
+            <div class="special-card-body">
+              <p class="special-discount">15% OFF</p>
+              <h3>Service, Parts &amp; Accessories</h3>
+              <p class="special-dealer">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+                AutoExplorer Fort Worth
+              </p>
+              <p class="special-desc">Whether you need maintenance, replacements, or upgrades, save money with our limited-time offer.</p>
+              <p class="special-expiry">Offer expires 08/30/2026</p>
+              <a href="#" class="btn-schedule">Schedule Service</a>
+            </div>
+          </div>
+
+          <div class="special-card">
+            <div class="special-card-img">
+              <img src="https://placehold.co/320x180/0a1a1a/e2e8f0?text=🛢️+Oil+Change" alt="Oil Change Special" />
+            </div>
+            <div class="special-card-body">
+              <p class="special-discount">$29.99</p>
+              <h3>Full Synthetic Oil Change</h3>
+              <p class="special-dealer">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+                AutoExplorer Dallas
+              </p>
+              <p class="special-desc">Up to 5 quarts of full synthetic oil, new filter, and multi-point vehicle inspection included.</p>
+              <p class="special-expiry">Offer expires 07/31/2026</p>
+              <a href="#" class="btn-schedule">Schedule Service</a>
+            </div>
+          </div>
+
+          <div class="special-card">
+            <div class="special-card-img">
+              <img src="https://placehold.co/320x180/1b3564/e2e8f0?text=🔍+Inspection" alt="Inspection Special" />
+            </div>
+            <div class="special-card-body">
+              <p class="special-discount">FREE</p>
+              <h3>Multi-Point Vehicle Inspection</h3>
+              <p class="special-dealer">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+                All AutoExplorer Locations
+              </p>
+              <p class="special-desc">Comprehensive 50-point inspection of your vehicle's major systems — brakes, tires, fluids, and more.</p>
+              <p class="special-expiry">Offer expires 12/31/2026</p>
+              <a href="#" class="btn-schedule">Schedule Service</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Tab: Financing ───────────────────────────────────────────────── -->
+  <section class="svc-tab-panel svc-simple-panel" id="panel-financing" style="display:none">
+    <div class="svc-simple-inner">
+      <h2>Flexible Financing Options</h2>
+      <p>Get pre-approved in minutes. Competitive rates for new and used vehicle purchases, with terms that fit your budget.</p>
+      <a href="#" class="btn-svc-find" style="display:inline-block;width:auto;text-decoration:none;margin-top:1.5rem">Apply Now &rarr;</a>
+    </div>
+  </section>
+
+  <!-- ── Tab: Parts ───────────────────────────────────────────────────── -->
+  <section class="svc-tab-panel svc-simple-panel" id="panel-parts" style="display:none">
+    <div class="svc-simple-inner">
+      <h2>Genuine OEM Parts</h2>
+      <p>Order manufacturer-certified parts for your vehicle. Available for in-store pickup or fast delivery to your door.</p>
+      <a href="#" class="btn-svc-find" style="display:inline-block;width:auto;text-decoration:none;margin-top:1.5rem">Browse Parts &rarr;</a>
+    </div>
+  </section>
+
+  <!-- ── Tab: Collision Centers ───────────────────────────────────────── -->
+  <section class="svc-tab-panel svc-simple-panel" id="panel-collision" style="display:none">
+    <div class="svc-simple-inner">
+      <h2>Collision Repair Centers</h2>
+      <p>Certified collision repair with OEM parts and factory-trained technicians. We work with all major insurance providers.</p>
+      <a href="#" class="btn-svc-find" style="display:inline-block;width:auto;text-decoration:none;margin-top:1.5rem">Get a Free Estimate &rarr;</a>
+    </div>
+  </section>
+
+  <!-- ── Footer ──────────────────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>Browse Cars</h4>
+        <ul>
+          <li><a href="index.html">All Cars</a></li>
+          <li><a href="index.html#browse">Sedans</a></li>
+          <li><a href="index.html#browse">SUVs</a></li>
+          <li><a href="index.html#browse">Electric Cars</a></li>
+          <li><a href="index.html#browse">Luxury Cars</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Service</h4>
+        <ul>
+          <li><a href="service.html">Service Centers</a></li>
+          <li><a href="service.html">Service Specials</a></li>
+          <li><a href="service.html">Parts</a></li>
+          <li><a href="service.html">Collision Centers</a></li>
+          <li><a href="service.html">Financing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Shop By Price</h4>
+        <ul>
+          <li><a href="index.html#browse">Under $30,000</a></li>
+          <li><a href="index.html#browse">$30,000 &ndash; $60,000</a></li>
+          <li><a href="index.html#browse">$60,000 &ndash; $100,000</a></li>
+          <li><a href="index.html#browse">$100,000 &amp; Above</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>About Us</h4>
+        <ul>
+          <li><a href="index.html#about">About AutoExplorer</a></li>
+          <li><a href="index.html">Browse Inventory</a></li>
+          <li><a href="login.html">Admin Login</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-logo-row">
+        <span class="footer-logo"><span class="logo-slash">/</span>AutoExplorer</span>
+      </div>
+      <p>&copy; 2026 AutoExplorer &mdash; Built for car enthusiasts.</p>
+    </div>
+  </footer>
+
+  <script src="service.js"></script>
+</body>
+</html>

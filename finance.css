@@ -1,0 +1,277 @@
+/* ── Shared with service.css ─────────────────────────────────────────────────── */
+.util-active       { color: var(--accent) !important; border-bottom-color: var(--accent) !important; }
+.nav-link-current  { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ── Finance Alert Banner ────────────────────────────────────────────────────── */
+.finance-alert-banner {
+  background: var(--accent); color: #fff;
+  text-align: center; font-size: 0.82rem; font-weight: 500;
+  padding: 0.5rem 1rem; letter-spacing: .01em;
+}
+.finance-alert-banner a {
+  color: #fff; font-weight: 700;
+  text-decoration: underline; margin-left: 0.35rem;
+}
+.finance-alert-banner a:hover { opacity: 0.85; }
+
+/* ── Hero ────────────────────────────────────────────────────────────────────── */
+.fin-hero {
+  background: linear-gradient(120deg, #0a0f1e 0%, #1b3564 55%, #2d1f4e 100%);
+  min-height: 400px; position: relative; display: flex;
+}
+.fin-hero-overlay {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0.38);
+  display: flex; align-items: center;
+}
+.fin-hero-content {
+  max-width: 1300px; width: 100%; margin: 0 auto;
+  padding: 4rem 1.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem; align-items: flex-start;
+}
+.fin-hero-content h1 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800;
+  color: #fff; line-height: 1.2;
+}
+.fin-no-impact {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  border: 1.5px solid rgba(255,255,255,0.6);
+  border-radius: 50px; padding: 0.35rem 1rem;
+  color: rgba(255,255,255,0.9); font-size: 0.85rem; font-weight: 500;
+}
+.btn-get-prequalified {
+  background: var(--accent); color: #fff;
+  border: none; border-radius: 6px;
+  padding: 0.85rem 2.25rem;
+  font-size: 1rem; font-weight: 700; cursor: pointer;
+  font-family: inherit; transition: background .18s;
+  letter-spacing: .01em;
+}
+.btn-get-prequalified:hover { background: var(--accent2); }
+
+/* ── How It Works ────────────────────────────────────────────────────────────── */
+.fin-how-it-works {
+  background: #fff; padding: 4rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.fin-hiw-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+}
+.fin-hiw-image img {
+  width: 100%; border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+}
+.fin-hiw-content h2 {
+  font-size: 1.65rem; font-weight: 800;
+  color: var(--text); margin-bottom: 1.75rem;
+}
+.fin-steps {
+  list-style: none; display: flex; flex-direction: column; gap: 1.25rem;
+  margin-bottom: 2rem; padding: 0; counter-reset: steps;
+}
+.fin-steps li {
+  display: flex; gap: 1rem; align-items: flex-start;
+  counter-increment: steps;
+}
+.fin-steps li::before {
+  content: counter(steps);
+  flex-shrink: 0; width: 28px; height: 28px;
+  background: var(--accent); color: #fff;
+  border-radius: 50%; font-size: 0.82rem; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 1px;
+}
+.fin-steps li p { font-size: 0.92rem; color: var(--text); line-height: 1.65; margin: 0; }
+.fin-step-highlight { font-weight: 700; }
+.btn-fin-dark {
+  display: inline-block; padding: 0.75rem 2rem;
+  background: #0f172a; color: #fff; border: none;
+  border-radius: 6px; font-size: 0.95rem; font-weight: 700;
+  cursor: pointer; font-family: inherit; transition: background .18s;
+}
+.btn-fin-dark:hover { background: #1e293b; }
+
+/* ── Monthly Payments ────────────────────────────────────────────────────────── */
+.fin-monthly {
+  background: #fff; padding: 4rem 1.5rem;
+  border-top: 1px solid var(--border); text-align: center;
+}
+.fin-monthly-inner { max-width: 1100px; margin: 0 auto; }
+.fin-monthly h2 { font-size: 1.65rem; font-weight: 800; margin-bottom: 0.35rem; }
+.fin-monthly-sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 2.5rem; }
+.fin-monthly-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 1.75rem; margin-bottom: 2rem;
+}
+.fin-monthly-card {
+  text-decoration: none; color: var(--text);
+  display: flex; flex-direction: column; align-items: center; gap: 0.85rem;
+  transition: opacity .18s;
+}
+.fin-monthly-card:hover { opacity: 0.8; }
+.fin-monthly-img { width: 100%; border-radius: 8px; overflow: hidden; }
+.fin-monthly-img img { width: 100%; display: block; }
+.fin-monthly-label {
+  font-size: 0.88rem; font-weight: 600; color: var(--accent);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+
+/* Real car image overlay */
+.fin-car-img-wrap { position: relative; overflow: hidden; border-radius: 8px; }
+.fin-car-img-wrap img {
+  width: 100%; display: block; aspect-ratio: 16/10;
+  object-fit: cover; transition: transform .35s;
+}
+.fin-monthly-card:hover .fin-car-img-wrap img { transform: scale(1.04); }
+.fin-car-overlay {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.72) 0%, transparent 100%);
+  padding: 1.5rem 0.9rem 0.7rem;
+  display: flex; flex-direction: column; gap: 0.15rem;
+}
+.fin-car-name {
+  font-size: 0.82rem; font-weight: 700; color: #fff;
+  line-height: 1.3;
+}
+.fin-car-est {
+  font-size: 0.75rem; color: rgba(255,255,255,0.8); font-weight: 500;
+}
+
+/* ── Trade-In ────────────────────────────────────────────────────────────────── */
+.fin-tradein {
+  background: #f1f5f9; padding: 3rem 1.5rem;
+}
+.fin-tradein-card {
+  max-width: 1100px; margin: 0 auto;
+  background: #fff; border: 1px solid var(--border);
+  border-radius: 16px; overflow: hidden;
+  display: grid; grid-template-columns: 1fr 1fr;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+}
+.fin-tradein-img { overflow: hidden; background: var(--surface2); }
+.fin-tradein-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fin-tradein-content { padding: 3rem 2.5rem; display: flex; flex-direction: column; justify-content: center; }
+.fin-tradein-content h2 { font-size: 1.5rem; font-weight: 800; line-height: 1.3; margin-bottom: 0.75rem; }
+.fin-tradein-accent {
+  width: 48px; height: 3px; background: var(--accent);
+  border-radius: 2px; margin-bottom: 1rem;
+}
+.fin-tradein-content p { font-size: 0.875rem; color: var(--muted); line-height: 1.75; }
+
+/* ── Pre-Qualify Slide-In Panel ──────────────────────────────────────────────── */
+.prequal-overlay {
+  position: fixed; inset: 0; z-index: 600;
+  background: rgba(0,0,0,0.55); backdrop-filter: blur(3px);
+  display: none; justify-content: flex-end;
+}
+.prequal-overlay.active { display: flex; }
+
+.prequal-panel {
+  background: #fff;
+  width: 100%; max-width: 500px;
+  height: 100%; overflow-y: auto;
+  padding: 2.5rem 2.25rem 3rem;
+  position: relative;
+  animation: slideInRight .3s cubic-bezier(.4,0,.2,1);
+  box-shadow: -8px 0 40px rgba(0,0,0,0.2);
+}
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0);   opacity: 1; }
+}
+
+.prequal-close {
+  position: absolute; top: 1.1rem; right: 1.1rem;
+  background: none; border: none; font-size: 1.6rem; line-height: 1;
+  cursor: pointer; color: var(--muted); padding: 0.2rem 0.4rem;
+  border-radius: 4px; transition: color .18s, background .18s;
+}
+.prequal-close:hover { color: var(--text); background: var(--surface2); }
+
+/* Header area */
+.prequal-header { margin-bottom: 2rem; }
+.prequal-header h2 {
+  font-size: 1.55rem; font-weight: 800;
+  color: var(--text); margin-bottom: 0.4rem; line-height: 1.25;
+}
+.prequal-header p { font-size: 0.95rem; color: var(--text); margin-bottom: 0.75rem; }
+.prequal-secure {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-size: 0.8rem; font-weight: 600; color: var(--accent);
+}
+
+/* Form fields — underline style matching screenshot */
+.prequal-form { display: flex; flex-direction: column; gap: 0; }
+.prequal-field { margin-bottom: 1.6rem; }
+.prequal-field label {
+  display: block; font-size: 0.8rem; font-weight: 600;
+  color: #1b3564; margin-bottom: 0.4rem; letter-spacing: .01em;
+}
+.pq-opt { font-style: italic; color: #b45309; font-weight: 400; }
+
+.prequal-field input,
+.prequal-field select {
+  display: block; width: 100%;
+  border: none; border-bottom: 1px solid #94a3b8;
+  border-radius: 0; background: transparent;
+  padding: 0.5rem 0; font-size: 0.95rem; color: var(--text);
+  outline: none; font-family: inherit;
+  transition: border-color .18s;
+  appearance: auto;
+}
+.prequal-field input:focus,
+.prequal-field select:focus { border-bottom-color: var(--accent); }
+.prequal-field input.pq-invalid,
+.prequal-field select.pq-invalid { border-bottom-color: #ef4444; }
+
+/* Two-column rows */
+.prequal-row { display: flex; gap: 1.5rem; }
+.prequal-grow { flex: 1; min-width: 0; }
+.prequal-mi   { flex: 0 0 60px; }
+.prequal-state { flex: 0 0 80px; }
+
+/* Legal & submit */
+.prequal-legal {
+  font-size: 0.72rem; color: var(--muted); line-height: 1.6;
+  margin-bottom: 1.5rem; border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+.btn-prequal-submit {
+  display: block; width: 100%;
+  padding: 0.9rem; background: var(--accent);
+  border: none; border-radius: 8px; color: #fff;
+  font-size: 1rem; font-weight: 700; cursor: pointer;
+  font-family: inherit; transition: background .18s;
+  letter-spacing: .01em;
+}
+.btn-prequal-submit:hover { background: var(--accent2); }
+
+/* Success state */
+.prequal-success {
+  margin-top: 1.5rem; padding: 1.5rem;
+  background: #f0fdf4; border: 1px solid #86efac;
+  border-radius: 10px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+}
+.prequal-success-icon {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: #16a34a; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; font-weight: 700;
+}
+.prequal-success strong { font-size: 1rem; color: #15803d; }
+.prequal-success p { font-size: 0.85rem; color: #166534; margin: 0; }
+
+/* ── Responsive ──────────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .fin-hiw-inner    { grid-template-columns: 1fr; gap: 2rem; }
+  .fin-monthly-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto 2rem; }
+  .fin-tradein-card { grid-template-columns: 1fr; }
+  .fin-tradein-img  { height: 220px; }
+  .fin-tradein-content { padding: 2rem 1.5rem; }
+}
+@media (max-width: 600px) {
+  .prequal-panel { max-width: 100%; padding: 1.75rem 1.25rem 2.5rem; }
+  .fin-hero-content h1 { font-size: 1.6rem; }
+}

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finance — AutoExplorer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="finance.css" />
+</head>
+<body>
+
+  <!-- Finance Alert Banner -->
+  <div class="finance-alert-banner">
+    Already have a loan with AutoExplorer Finance?
+    <a href="#">Make a Payment &rarr;</a>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="utility-nav">
+      <div class="utility-nav-inner">
+        <div class="utility-links">
+          <a href="index.html">Shop</a>
+          <a href="#">Sell My Car</a>
+          <a href="service.html">Service</a>
+          <a href="finance.html" class="util-active">Finance</a>
+          <a href="#">Parts</a>
+          <a href="#">Fleet</a>
+          <a href="#" onclick="findStoreFinance();return false;">Find A Store</a>
+        </div>
+        <div class="utility-icons">
+          <button class="utility-icon-btn" title="Find A Store" onclick="findStoreFinance()">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          </button>
+          <button class="utility-icon-btn" title="Chat">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </button>
+          <button class="utility-icon-btn" title="Saved">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <button class="utility-icon-btn" id="accountBtn" title="Login">
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-slash">/</span>AutoExplorer
+      </a>
+      <nav class="main-nav" id="mainNav">
+        <a class="nav-link" href="index.html">Browse</a>
+        <a class="nav-link" href="service.html">Service</a>
+        <a class="nav-link nav-link-current" href="finance.html">Finance</a>
+        <a class="nav-link" href="index.html#about">About</a>
+        <a class="nav-link nav-admin" href="login.html">&#9881; Admin</a>
+      </nav>
+      <button class="mobile-menu-btn" onclick="document.getElementById('mainNav').classList.toggle('mobile-open')">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ── Hero ─────────────────────────────────────────────────────────── -->
+  <section class="fin-hero">
+    <div class="fin-hero-overlay">
+      <div class="fin-hero-content">
+        <h1>Get prequalified for<br>financing in minutes</h1>
+        <span class="fin-no-impact">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 8 12 12 14 14"/></svg>
+          No impact to your credit score
+        </span>
+        <button class="btn-get-prequalified" onclick="openPrequalModal()">Get Prequalified</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── How It Works ──────────────────────────────────────────────────── -->
+  <section class="fin-how-it-works">
+    <div class="fin-hiw-inner">
+      <div class="fin-hiw-image">
+        <img src="https://placehold.co/480x340/0f172a/e2e8f0?text=🚗" alt="Finance your car" />
+      </div>
+      <div class="fin-hiw-content">
+        <h2>How Prequalification Works</h2>
+        <ol class="fin-steps">
+          <li><p><span class="fin-step-highlight">Fill out a quick form.</span> It only takes a minute!</p></li>
+          <li><p>See the amount you're prequalified for. <span class="fin-step-highlight">No impact to your credit score.</span></p></li>
+          <li><p>Find the perfect car for you and your budget, plus see personalized offers. <span class="fin-step-highlight">No surprises.</span></p></li>
+        </ol>
+        <button class="btn-fin-dark" onclick="openPrequalModal()">Get Prequalified</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Shop By Monthly Payment ───────────────────────────────────────── -->
+  <section class="fin-monthly">
+    <div class="fin-monthly-inner">
+      <h2>Already prequalified?</h2>
+      <p class="fin-monthly-sub">Shop by monthly payments</p>
+      <div class="fin-monthly-grid" id="finMonthlyGrid">
+        <!-- Populated by finance.js using real car data -->
+      </div>
+      <a href="index.html#browse" class="btn-fin-dark" style="display:inline-block;text-decoration:none">Shop All</a>
+    </div>
+  </section>
+
+  <!-- ── Trade-In Section ──────────────────────────────────────────────── -->
+  <section class="fin-tradein">
+    <div class="fin-tradein-card">
+      <div class="fin-tradein-img">
+        <img src="https://placehold.co/520x360/0f172a/e2e8f0?text=Trade+In+Your+Car" alt="Trade in your car" />
+      </div>
+      <div class="fin-tradein-content">
+        <h2>Lower your monthly payment by trading in your car</h2>
+        <div class="fin-tradein-accent"></div>
+        <p>When you trade in your vehicle, AutoExplorer purchases your car from you, then we'll apply that purchase amount to the total price of the vehicle you're getting. Or if you just want to sell your vehicle to us, that's fine too!</p>
+        <button class="btn-fin-dark" style="margin-top:1.5rem" onclick="openPrequalModal()">Get Certified Offer</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ────────────────────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>Browse Cars</h4>
+        <ul>
+          <li><a href="index.html">All Cars</a></li>
+          <li><a href="index.html#browse">Sedans</a></li>
+          <li><a href="index.html#browse">SUVs</a></li>
+          <li><a href="index.html#browse">Electric Cars</a></li>
+          <li><a href="index.html#browse">Luxury Cars</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Finance</h4>
+        <ul>
+          <li><a href="#" onclick="openPrequalModal();return false;">Get Prequalified</a></li>
+          <li><a href="finance.html">Monthly Payments</a></li>
+          <li><a href="#" onclick="openPrequalModal();return false;">Trade-In Value</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Service</h4>
+        <ul>
+          <li><a href="service.html">Service Centers</a></li>
+          <li><a href="service.html">Service Specials</a></li>
+          <li><a href="service.html">Parts</a></li>
+          <li><a href="service.html">Collision Centers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>About Us</h4>
+        <ul>
+          <li><a href="index.html#about">About AutoExplorer</a></li>
+          <li><a href="index.html">Browse Inventory</a></li>
+          <li><a href="login.html">Admin Login</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-logo-row">
+        <span class="footer-logo"><span class="logo-slash">/</span>AutoExplorer</span>
+      </div>
+      <p>&copy; 2026 AutoExplorer &mdash; Built for car enthusiasts.</p>
+    </div>
+  </footer>
+
+  <!-- ── Pre-Qualify Modal (slide-in panel) ────────────────────────────── -->
+  <div class="prequal-overlay" id="prequalOverlay" onclick="closePrequalModal(event)">
+    <div class="prequal-panel" id="prequalPanel">
+
+      <button class="prequal-close" onclick="closePrequalModal()" aria-label="Close">&times;</button>
+
+      <div class="prequal-header">
+        <h2>Get Pre-Qualified in Minutes</h2>
+        <p>There's no impact to your credit score!</p>
+        <span class="prequal-secure">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Secure Application
+        </span>
+      </div>
+
+      <form class="prequal-form" id="prequalForm" onsubmit="submitPrequalForm(event)" novalidate>
+
+        <div class="prequal-row">
+          <div class="prequal-field prequal-grow">
+            <label>First Name</label>
+            <input type="text" id="pqFirstName" placeholder=" " required />
+          </div>
+          <div class="prequal-field prequal-mi">
+            <label>MI <em class="pq-opt">(optional)</em></label>
+            <input type="text" maxlength="1" placeholder=" " />
+          </div>
+        </div>
+
+        <div class="prequal-field">
+          <label>Last Name</label>
+          <input type="text" id="pqLastName" placeholder=" " required />
+        </div>
+
+        <div class="prequal-field">
+          <label>Email</label>
+          <input type="email" id="pqEmail" placeholder=" " required />
+        </div>
+
+        <div class="prequal-field">
+          <label>Phone Number</label>
+          <input type="tel" id="pqPhone" placeholder=" " />
+        </div>
+
+        <div class="prequal-field">
+          <label>Street Address</label>
+          <input type="text" id="pqAddress" placeholder=" " required />
+        </div>
+
+        <div class="prequal-field">
+          <label>Add Apt, Suite, or Other <em class="pq-opt">(optional)</em></label>
+          <input type="text" placeholder=" " />
+        </div>
+
+        <div class="prequal-row">
+          <div class="prequal-field prequal-grow">
+            <label>City</label>
+            <input type="text" id="pqCity" placeholder=" " required />
+          </div>
+          <div class="prequal-field prequal-state">
+            <label>State</label>
+            <select id="pqState" required>
+              <option value=""></option>
+              <option>AL</option><option>AK</option><option>AZ</option><option>AR</option>
+              <option>CA</option><option>CO</option><option>CT</option><option>DE</option>
+              <option>FL</option><option>GA</option><option>HI</option><option>ID</option>
+              <option>IL</option><option>IN</option><option>IA</option><option>KS</option>
+              <option>KY</option><option>LA</option><option>ME</option><option>MD</option>
+              <option>MA</option><option>MI</option><option>MN</option><option>MS</option>
+              <option>MO</option><option>MT</option><option>NE</option><option>NV</option>
+              <option>NH</option><option>NJ</option><option>NM</option><option>NY</option>
+              <option>NC</option><option>ND</option><option>OH</option><option>OK</option>
+              <option>OR</option><option>PA</option><option>RI</option><option>SC</option>
+              <option>SD</option><option>TN</option><option>TX</option><option>UT</option>
+              <option>VT</option><option>VA</option><option>WA</option><option>WV</option>
+              <option>WI</option><option>WY</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="prequal-field">
+          <label>Zip Code</label>
+          <input type="text" id="pqZip" maxlength="5" placeholder=" "
+                 oninput="this.value=this.value.replace(/\D/g,'')" required />
+        </div>
+
+        <div class="prequal-field">
+          <label>Annual Household Income</label>
+          <select id="pqIncome" required>
+            <option value=""></option>
+            <option>Under $25,000</option>
+            <option>$25,000 – $50,000</option>
+            <option>$50,000 – $75,000</option>
+            <option>$75,000 – $100,000</option>
+            <option>Over $100,000</option>
+          </select>
+        </div>
+
+        <div class="prequal-field">
+          <label>Employment Status</label>
+          <select id="pqEmployment" required>
+            <option value=""></option>
+            <option>Employed Full-Time</option>
+            <option>Employed Part-Time</option>
+            <option>Self-Employed</option>
+            <option>Retired</option>
+            <option>Student</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <p class="prequal-legal">
+          By submitting this form you agree to receive communications from AutoExplorer.
+          This is a soft credit inquiry and will <strong>not</strong> affect your credit score.
+        </p>
+
+        <button type="submit" class="btn-prequal-submit">Submit Application</button>
+
+        <div class="prequal-success" id="prequalSuccess" style="display:none">
+          <span class="prequal-success-icon">&#10003;</span>
+          <strong>Application Received!</strong>
+          <p>A finance specialist will contact you within 24 hours.</p>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="finance.js"></script>
+</body>
+</html>
